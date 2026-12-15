@@ -1,0 +1,49 @@
+package main
+
+import "fmt"
+
+func bank() {
+
+	var accountBalance float64 = 1000.00
+
+	fmt.Println("Welcome to Bank")
+	fmt.Println("What do you want to do?")
+	fmt.Println("1. Check balance")
+	fmt.Println("2. Deposit money")
+	fmt.Println("3. Withdraw money")
+	fmt.Println("4. Exit")
+
+	var choice int
+	fmt.Print("Enter your choice: ")
+	fmt.Scan(&choice)
+
+	//wantsCheckBalance := choice == 1
+	if choice == 1 {
+		fmt.Printf("Your account balance is: %.2f\n", accountBalance)
+	} else if choice == 2 {
+		var depositAmount float64
+		fmt.Print("Enter amount to deposit: ")
+		fmt.Scan(&depositAmount)
+		if depositAmount <= 0 {
+			fmt.Println("Deposit amount must be greater than zero")
+			return
+		}
+		accountBalance += depositAmount
+		fmt.Printf("Your new account balance is: %.2f\n", accountBalance)
+	} else if choice == 3 {
+		var withdrawAmount float64
+		fmt.Print("Enter amount to withdraw: ")
+		fmt.Scan(&withdrawAmount)
+		if withdrawAmount <= accountBalance {
+			accountBalance -= withdrawAmount
+			fmt.Printf("Your new account balance is: %.2f\n", accountBalance)
+		} else {
+			fmt.Println("Insufficient funds")
+		}
+	} else {
+		fmt.Println("Thank you for using our bank. Goodbye!")
+	}
+
+	//fmt.Println("Your choice: ", choice)
+
+}
