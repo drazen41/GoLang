@@ -5,6 +5,7 @@ func main() {
 	//investment_calculator()
 	//profit_calculator()
 	//bank()
-	pointers()
+	//pointers()
+	structs()
 
 }

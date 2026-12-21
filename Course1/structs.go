@@ -1,0 +1,49 @@
+package main
+
+import (
+	"fmt"
+
+	"example.com/bank/user"
+)
+
+func structs() {
+	firstName := getUserData("Enter your first name: ")
+	lastName := getUserData("Enter your last name: ")
+	birthDate := getUserData("Enter your birth date: ")
+
+	var user *user.User
+	/* user = User{
+		FirstName: firstName,
+		LastName:  lastName,
+		BirthDate: birthDate,
+		CreatedAt: time.Now(),
+	} */
+
+	user, err := user.NewUser(firstName, lastName, birthDate)
+	if err != nil {
+		fmt.Println("Error creating user:", err)
+		return
+	}
+
+	//fmt.Printf("Hello, %s %s! You were born on %s.\n", user.FirstName, user.LastName, user.BirthDate)
+	//fmt.Printf("User created at: %s\n", user.CreatedAt)
+	//outputUserData(&user)
+	user.OutputUserData()
+	user.ClearUserName()
+	user.OutputUserData()
+}
+func outputUserData(user *user.User) {
+	// (*user).FirstName = "John"
+	// (*user).LastName = "Doe"
+	// (*user).BirthDate = "1990-01-01"
+	// (*user).CreatedAt = time.Now()
+	fmt.Printf("Hello, %s %s! You were born on %s.\n", user.FirstName, user.LastName, user.BirthDate)
+	fmt.Printf("User created at: %s\n", user.CreatedAt)
+}
+
+func getUserData(promptText string) string {
+	fmt.Print(promptText)
+	var value string
+	fmt.Scanln(&value)
+	return value
+}
