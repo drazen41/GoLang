@@ -19,7 +19,7 @@ func structs() {
 		CreatedAt: time.Now(),
 	} */
 
-	user, err := user.NewUser(firstName, lastName, birthDate)
+	user, err := user.New(firstName, lastName, birthDate)
 	if err != nil {
 		fmt.Println("Error creating user:", err)
 		return
@@ -31,6 +31,12 @@ func structs() {
 	user.OutputUserData()
 	user.ClearUserName()
 	user.OutputUserData()
+
+	var admin *user.Admin
+	//admin = admin.
+	adminEmail := getUserData("Enter admin email: ")
+	adminPassword := getUserData("Enter admin password: ")
+
 }
 func outputUserData(user *user.User) {
 	// (*user).FirstName = "John"
