@@ -1,49 +1,35 @@
 package main
 
 import (
-	"errors"
 	"fmt"
-	"os"
-	"strconv"
-)
 
-func writeBalanceToFile(balance float64) {
-	balanceText := fmt.Sprint(balance)
-	os.WriteFile(accountBalanceFile, []byte(balanceText), 0644)
-}
+	"example.com/bank/fileops"
+	"github.com/Pallinder/go-randomdata"
+)
 
 const accountBalanceFile = "balance.txt"
 
-func getBalanceFromFile() (float64, error) {
-	data, err := os.ReadFile(accountBalanceFile)
-	if err != nil {
-		return 1000, errors.New("Failed to find balance file.")
-	}
-	balanceText := string(data)
-	balance, err := strconv.ParseFloat(balanceText, 64)
-	if err != nil {
-		return 1000, errors.New("Failed to parse stored balance value.")
-	}
-	return balance, nil
-}
 func bank() {
 
-	var accountBalance, err = getBalanceFromFile()
-	if err != nil {
+	var accountBalance, err = fileops.GetFloatFromFile(accountBalanceFile)
+	/* if err != nil {
 		fmt.Println("Error")
 		fmt.Println(err)
 		fmt.Println("-------------------------")
 		panic("Can't continue, sorry.")
+	} */
+	if err != nil {
+		fmt.Println("Error")
+		fmt.Println(err)
+		fmt.Println("-------------------------")
 	}
+
 	fmt.Println("Welcome to Bank")
+	fmt.Println("Reach us 24/7", randomdata.PhoneNumber())
 
 	for i := 0; i < 200; i++ {
 
-		fmt.Println("What do you want to do?")
-		fmt.Println("1. Check balance")
-		fmt.Println("2. Deposit money")
-		fmt.Println("3. Withdraw money")
-		fmt.Println("4. Exit")
+		presentOptions()
 
 		var choice int
 		fmt.Print("Enter your choice: ")
@@ -61,7 +47,7 @@ func bank() {
 				continue
 			}
 			accountBalance += depositAmount
-			writeBalanceToFile(accountBalance)
+			fileops.WriteFloatToFile(accountBalance, accountBalanceFile)
 			fmt.Printf("Your new account balance is: %.2f\n", accountBalance)
 		case 3:
 			var withdrawAmount float64
@@ -69,7 +55,7 @@ func bank() {
 			fmt.Scan(&withdrawAmount)
 			if withdrawAmount <= accountBalance {
 				accountBalance -= withdrawAmount
-				writeBalanceToFile(accountBalance)
+				fileops.WriteFloatToFile(accountBalance, accountBalanceFile)
 				fmt.Printf("Your new account balance is: %.2f\n", accountBalance)
 			} else {
 				fmt.Println("Insufficient funds")
