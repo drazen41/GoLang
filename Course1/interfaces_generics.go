@@ -69,6 +69,8 @@ func interfaces_generics() {
 		fmt.Println("Error outputting ToDo:", err)
 		return
 	}
+	printSomething(12)
+	printSomething("Hello, World!")
 
 }
 
@@ -79,4 +81,7 @@ func getToDoData() string {
 func outputData(data outputtable) error {
 	data.Display()
 	return saveData(data)
+}
+func printSomething(value interface{}) {
+	fmt.Println("Value:", value)
 }
