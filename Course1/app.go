@@ -8,6 +8,6 @@ func main() {
 	//pointers()
 	//structs()
 	//json_encoding()
-	interfaces_generics()
+	interfaces()
 
 }

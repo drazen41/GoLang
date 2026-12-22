@@ -33,7 +33,7 @@ func saveData(data Saver) error {
 	fmt.Println("Saving data succeeded")
 	return nil
 }
-func interfaces_generics() {
+func interfaces() {
 	title, content := getNoteData()
 	note, err := note.New(title, content)
 	if err != nil {
@@ -83,6 +83,12 @@ func outputData(data outputtable) error {
 	return saveData(data)
 }
 func printSomething(value interface{}) {
+	typedValue, ok := value.(float64)
+	if ok {
+		fmt.Println("Float64 value:", typedValue)
+	} else {
+		fmt.Println("Not a float64 value")
+	}
 	switch v := value.(type) {
 	case int:
 		fmt.Println("Integer value:", v)
