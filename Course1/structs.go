@@ -6,13 +6,18 @@ import (
 	"example.com/bank/user"
 )
 
-type customString string
+type str string
+
+func (text str) log() {
+	fmt.Println(text)
+}
 
 func structs() {
 	firstName := getUserData("Enter your first name: ")
 	lastName := getUserData("Enter your last name: ")
 	birthDate := getUserData("Enter your birth date: ")
-
+	var log str = "Logging user data..."
+	log.log()
 	var appUser *user.User
 	/* user = User{
 		FirstName: firstName,
