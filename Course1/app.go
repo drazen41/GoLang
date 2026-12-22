@@ -7,6 +7,7 @@ func main() {
 	//bank()
 	//pointers()
 	//structs()
-	json_encoding()
+	//json_encoding()
+	interfaces_generics()
 
 }

@@ -1,0 +1,54 @@
+package main
+
+import (
+	"fmt"
+
+	"example.com/bank/note"
+	"example.com/bank/todo"
+)
+
+type Saver interface {
+	Save() error
+}
+
+func saveData(data Saver) error {
+	err := data.Save()
+	if err != nil {
+		return fmt.Errorf("failed to save data: %w", err)
+
+	}
+	fmt.Println("Saving data succeeded")
+	return nil
+}
+func interfaces_generics() {
+	title, content := getNoteData()
+	note, err := note.New(title, content)
+	if err != nil {
+		fmt.Println("Error creating note:", err)
+		return
+	}
+	fmt.Println("New note created:", note)
+	note.Display()
+
+	todoText := getToDoData()
+	newToDo, err := todo.New(todoText)
+	if err != nil {
+		fmt.Println("Error creating ToDo:", err)
+		return
+	}
+	fmt.Println("New ToDo created:", newToDo)
+	newToDo.Display()
+	/* err = newToDo.Save()
+	if err != nil {
+		fmt.Println("Error saving ToDo:", err)
+		return
+	}
+	fmt.Println("ToDo saved successfully.") */
+	saveData(note)
+	saveData(newToDo)
+}
+
+func getToDoData() string {
+
+	return getUserInput2("ToDo content:")
+}
