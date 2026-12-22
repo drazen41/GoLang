@@ -6,6 +6,7 @@ func main() {
 	//profit_calculator()
 	//bank()
 	//pointers()
-	structs()
+	//structs()
+	json_encoding()
 
 }
