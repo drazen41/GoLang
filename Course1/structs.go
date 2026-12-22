@@ -29,13 +29,18 @@ func structs() {
 	//fmt.Printf("User created at: %s\n", user.CreatedAt)
 	//outputUserData(&user)
 	user.OutputUserData()
-	user.ClearUserName()
-	user.OutputUserData()
+	//user.ClearUserName()
+	//user.OutputUserData()
 
-	var admin *user.Admin
-	//admin = admin.
 	adminEmail := getUserData("Enter admin email: ")
 	adminPassword := getUserData("Enter admin password: ")
+
+	admin, err := user.NewAdmin(adminEmail, adminPassword, *user)
+	if err != nil {
+		fmt.Println("Error creating admin:", err)
+		return
+	}
+	fmt.Printf("Admin created with email: %s and associated user: %s %s\n", admin.Email, admin.User.FirstName, admin.User.LastName)
 
 }
 func outputUserData(user *user.User) {

@@ -37,7 +37,7 @@ func (user *User) New(firstName, lastName, birthDate string) (*User, error) {
 		CreatedAt: time.Now(),
 	}, nil
 }
-func (admin *Admin) New(email, password string, user User) (*Admin, error) {
+func (tip *User) NewAdmin(email, password string, user User) (*Admin, error) {
 	if email == "" || password == "" {
 		fmt.Println("Error: Email and password are required.")
 		return nil, fmt.Errorf("email and password are required")
