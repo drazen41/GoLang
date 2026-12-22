@@ -10,6 +10,19 @@ import (
 type Saver interface {
 	Save() error
 }
+type Displayer interface {
+	Display()
+}
+
+// type outputtable interface {
+// 	Display()
+// 	Save() error
+// }
+
+type outputtable interface {
+	Displayer
+	Saver
+}
 
 func saveData(data Saver) error {
 	err := data.Save()
@@ -28,7 +41,7 @@ func interfaces_generics() {
 		return
 	}
 	fmt.Println("New note created:", note)
-	note.Display()
+	//note.Display()
 
 	todoText := getToDoData()
 	newToDo, err := todo.New(todoText)
@@ -37,18 +50,33 @@ func interfaces_generics() {
 		return
 	}
 	fmt.Println("New ToDo created:", newToDo)
-	newToDo.Display()
+	//newToDo.Display()
 	/* err = newToDo.Save()
 	if err != nil {
 		fmt.Println("Error saving ToDo:", err)
 		return
 	}
 	fmt.Println("ToDo saved successfully.") */
-	saveData(note)
-	saveData(newToDo)
+	// saveData(note)
+	// saveData(newToDo)
+	err = outputData(note)
+	if err != nil {
+		fmt.Println("Error outputting note:", err)
+		return
+	}
+	err = outputData(newToDo)
+	if err != nil {
+		fmt.Println("Error outputting ToDo:", err)
+		return
+	}
+
 }
 
 func getToDoData() string {
 
 	return getUserInput2("ToDo content:")
+}
+func outputData(data outputtable) error {
+	data.Display()
+	return saveData(data)
 }
