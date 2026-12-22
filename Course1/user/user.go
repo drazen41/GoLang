@@ -25,7 +25,7 @@ func (user *User) ClearUserName() {
 	(*user).FirstName = ""
 	user.LastName = ""
 }
-func (user *User) New(firstName, lastName, birthDate string) (*User, error) {
+func New(firstName, lastName, birthDate string) (*User, error) {
 	if firstName == "" || lastName == "" || birthDate == "" {
 		fmt.Println("Error: All fields are required.")
 		return nil, fmt.Errorf("all fields are required")
@@ -37,7 +37,7 @@ func (user *User) New(firstName, lastName, birthDate string) (*User, error) {
 		CreatedAt: time.Now(),
 	}, nil
 }
-func (tip *User) NewAdmin(email, password string, user User) (*Admin, error) {
+func NewAdmin(email, password string, user User) (*Admin, error) {
 	if email == "" || password == "" {
 		fmt.Println("Error: Email and password are required.")
 		return nil, fmt.Errorf("email and password are required")

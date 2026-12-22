@@ -6,12 +6,14 @@ import (
 	"example.com/bank/user"
 )
 
+type customString string
+
 func structs() {
 	firstName := getUserData("Enter your first name: ")
 	lastName := getUserData("Enter your last name: ")
 	birthDate := getUserData("Enter your birth date: ")
 
-	var user *user.User
+	var appUser *user.User
 	/* user = User{
 		FirstName: firstName,
 		LastName:  lastName,
@@ -19,7 +21,7 @@ func structs() {
 		CreatedAt: time.Now(),
 	} */
 
-	user, err := user.New(firstName, lastName, birthDate)
+	appUser, err := user.New(firstName, lastName, birthDate)
 	if err != nil {
 		fmt.Println("Error creating user:", err)
 		return
@@ -28,14 +30,14 @@ func structs() {
 	//fmt.Printf("Hello, %s %s! You were born on %s.\n", user.FirstName, user.LastName, user.BirthDate)
 	//fmt.Printf("User created at: %s\n", user.CreatedAt)
 	//outputUserData(&user)
-	user.OutputUserData()
+	appUser.OutputUserData()
 	//user.ClearUserName()
 	//user.OutputUserData()
 
 	adminEmail := getUserData("Enter admin email: ")
 	adminPassword := getUserData("Enter admin password: ")
 
-	admin, err := user.NewAdmin(adminEmail, adminPassword, *user)
+	admin, err := user.NewAdmin(adminEmail, adminPassword, *appUser)
 	if err != nil {
 		fmt.Println("Error creating admin:", err)
 		return
