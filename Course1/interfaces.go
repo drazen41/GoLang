@@ -72,6 +72,15 @@ func interfaces() {
 	printSomething(12.12)
 	printSomething("Hello, World!")
 
+	addsomethingInt := addSomething(5, 10)
+	fmt.Println("Result of addSomething with int:", addsomethingInt)
+
+	addsomethingFloat := addSomething(3.14, 2.71)
+	fmt.Println("Result of addSomething with float64:", addsomethingFloat)
+
+	addsomethingString := addSomething("Hello, ", "World!")
+	fmt.Println("Result of addSomething with string:", addsomethingString)
+
 }
 
 func getToDoData() string {
@@ -98,4 +107,7 @@ func printSomething(value interface{}) {
 		fmt.Println("Unknown type")
 	}
 
+}
+func addSomething[T int | float64 | string](a, b T) T {
+	return a + b
 }
