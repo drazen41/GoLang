@@ -69,7 +69,7 @@ func interfaces_generics() {
 		fmt.Println("Error outputting ToDo:", err)
 		return
 	}
-	printSomething(12)
+	printSomething(12.12)
 	printSomething("Hello, World!")
 
 }
@@ -83,5 +83,13 @@ func outputData(data outputtable) error {
 	return saveData(data)
 }
 func printSomething(value interface{}) {
-	fmt.Println("Value:", value)
+	switch v := value.(type) {
+	case int:
+		fmt.Println("Integer value:", v)
+	case string:
+		fmt.Println("String value:", v)
+	default:
+		fmt.Println("Unknown type")
+	}
+
 }
